@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG Cyber System</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #020704;
+  color: #00ff66;
+  font-family: monospace;
+  min-height: 100vh;
+}
+header {
+  padding: 25px;
+  border-bottom: 1px solid #00ff66;
+  text-align: center;
+  text-shadow: 0 0 12px #00ff66;
+}
+h1 { font-size: 27px; }
+main { max-width: 750px; margin: 35px auto; padding: 15px; }
+.panel {
+  border: 1px solid #00ff66;
+  padding: 20px;
+  box-shadow: 0 0 15px #003d19;
+  border-radius: 8px;
+}
+#output {
+  min-height: 180px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+form { display: flex; gap: 8px; margin-top: 15px; }
+input {
+  flex: 1; min-width: 0;
+  background: black; color: #00ff66;
+  border: 1px solid #00ff66;
+  padding: 12px; font-family: monospace;
+}
+button {
+  background: #00ff66; color: black;
+  border: 0; padding: 12px;
+  font-weight: bold;
+}
+footer { text-align: center; padding: 25px; color: #559b70; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SG CYBER SYSTEM</h1>
+  <p>ADVANCED DIGITAL INTERFACE</p>
+  <p>STATUS: ONLINE</p>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>SG TERMINAL_</h2>
+    <div id="output">Bem-vindo ao SG Cyber System.
+Sistema inicializado com sucesso.
+
+Digite "help" para ver os comandos disponíveis.</div>
+    <form id="terminal">
+      <input id="command" placeholder="Digite um comando..." autocomplete="off">
+      <button>EXECUTAR</button>
+    </form>
+  </div>
+</main>
+
+<footer>SG CYBER SYSTEM © 2026</footer>
+
+<script>
+const output = document.getElementById("output");
+const form = document.getElementById("terminal");
+const input = document.getElementById("command");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const cmd = input.value.trim().toLowerCase();
+  if (!cmd) return;
+
+  let response = "";
+
+  if (cmd === "help") {
+    response = "COMANDOS:\nhelp - Lista comandos\nstatus - Estado do sistema\nabout - Sobre o projeto\nwhoami - Identidade\nclear - Limpar terminal";
+  } else if (cmd === "status") {
+    response = "SG SYSTEM: ONLINE\nTERMINAL: READY\nSECURITY: SIMULATION MODE";
+  } else if (cmd === "about") {
+    response = "SG Cyber System é um projeto de tecnologia criado por SG.";
+  } else if (cmd === "whoami") {
+    response = "USER: VISITOR\nACCESS: PUBLIC";
+  } else if (cmd === "clear") {
+    output.textContent = "";
+    input.value = "";
+    return;
+  } else {
+    response = "Comando não reconhecido. Digite help.";
+  }
+
+  output.textContent += "\n\n> " + cmd + "\n" + response;
+  input.value = "";
+});
+</script>
+</body>
+</html>
